@@ -5,6 +5,28 @@
 
 ---
 
+## Project Status: Two Versions
+
+**Version 1 — Spring 2026 course project (the original content of this repository).**
+75 thermally anomalous grids and 300 Street View images. Exploratory analysis suggested clear
+associations between street-level indicators (especially sky view factor) and the residuals of a
+land surface temperature model.
+
+**Version 2 — revised study (manuscript in preparation).**
+559 sampled locations and 2,236 Street View images, including non-anomalous comparison sites,
+a baseline Random Forest model across 30,864 100-m grid cells with ACS socioeconomic and
+demographic variables, spatially blocked cross-validation, HOLC-grade comparisons, and
+sensitivity analyses across model specifications and socioeconomic groups. Street-level
+indicators retained interpretable associations with model residuals, but their out-of-sample
+explanatory power was limited.
+
+The difference between the two versions is itself a finding: patterns observed in a small sample
+drawn from anomalous locations did not generalise once the sample was expanded and validation
+became spatially aware. The Version 1 findings below should be read as exploratory.
+Code for Version 2 will be added to `code/v2/` as it is cleaned for release.
+
+---
+
 ## Overview
 
 Urban heat exposure is shaped not only by horizontal land cover — which satellite remote sensing captures well — but also by the three-dimensional arrangement of buildings, vegetation, and sky that governs radiation exchange, evapotranspiration, and airflow at street level.
@@ -31,11 +53,11 @@ simultaneous environmental burdens.*
 
 ---
 
-## Approach
+## Version 1 Approach
 
 ### Stage 1 — Machine Learning (Baseline + Anomaly Detection)
 
-- Built a Random Forest model to predict land surface temperature at 100m resolution across Philadelphia (R² = 0.909, 5-fold spatial cross-validation)
+- Built a Random Forest model to predict land surface temperature at 100m resolution across Philadelphia (R² = 0.909, 5-fold cross-validation)
 - Identified thermal anomalies as locations where observed temperatures deviate substantially from model predictions
 - These anomaly zones serve as entry points for further street-level spatial interpretation — treating model failure as evidence rather than noise
 
@@ -49,7 +71,9 @@ simultaneous environmental burdens.*
 
 ---
 
-## Key Findings
+## Version 1 Exploratory Findings
+
+*These findings come from the 75-grid exploratory sample. They were not confirmed out of sample in Version 2 (see Project Status).*
 
 Rather than optimizing predictive performance, this project focuses on interpreting residual patterns to uncover spatial mechanisms that overhead analysis cannot describe.
 
@@ -146,7 +170,7 @@ Raw rasters are not included (size + licensing). Download from:
 
 ## Status
 
-This is an ongoing research project. A manuscript based on this work is currently in preparation. This repository presents a system-oriented version of the research, focusing on methods, intermediate results, and exploratory findings rather than finalized conclusions.
+This is an ongoing research project. A manuscript based on the revised Version 2 study is in preparation. This repository currently presents the Version 1 workflow, intermediate results, and exploratory findings; it does not represent finalized conclusions.
 
 Future directions include expanding street-view sampling, integrating temporal dynamics across seasons, and connecting findings to the companion green network study.
 
