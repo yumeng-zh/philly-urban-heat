@@ -725,7 +725,7 @@
 
 <!-- ══════════════════════════════════════════════ CV TAB ══ -->
 <div class="section" id="tab-cv">
-  <div class="section-title">Computer Vision Analysis — Street-Level Urban Morphology</div>
+  <div class="section-title">Computer Vision Analysis — Street-Level Urban Morphology <span style="font-size:12px;font-weight:600;padding:2px 8px;margin-left:8px;border-radius:4px;border:1px solid #c9a45a;color:#e0c27a;vertical-align:middle;">Version 1 · course project, 75 grids</span></div>
 
   <!-- CV PIPELINE SECTION -->
   <div style="margin-bottom:20px">
@@ -1465,17 +1465,11 @@ function initMap() {
   mapInitialized = true;
 
   leafletMap = L.map('leaflet-map', { center:[39.999,-75.128], zoom:12 });
-  const tileLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{
-    attribution:'© OpenStreetMap © CARTO', subdomains:'abcd', maxZoom:19
+  const tileLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',{
+    attribution:'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors', maxZoom:16
   });
   tileLayer.addTo(leafletMap);
   setTimeout(() => { if(leafletMap) leafletMap.invalidateSize(); }, 200);
-  // Fallback: if dark tiles fail to load, try alternate dark source
-  tileLayer.on('tileerror', function() {
-    L.tileLayer('https://tiles.stadiamaps.com/tiles/alidade_smooth_dark/{z}/{x}/{y}{r}.png',{
-      attribution:'© Stadia Maps © OpenStreetMap', maxZoom:19
-    }).addTo(leafletMap);
-  });
 
   layerGroup = L.layerGroup().addTo(leafletMap);
   L.control.scale({ imperial: true, metric: true, position: 'bottomleft' }).addTo(leafletMap);
@@ -2090,8 +2084,8 @@ function buildCVMap() {
   const mapEl = document.getElementById('cv-map');
   if (!mapEl) return;
   cvMap = L.map(mapEl).setView([40.0, -75.13], 11);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-    attribution: '© OpenStreetMap © CARTO', maxZoom: 19
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+    attribution: 'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors', maxZoom: 16
   }).addTo(cvMap);
   setTimeout(() => cvMap.invalidateSize(), 100);
   cvData.forEach(d => {
