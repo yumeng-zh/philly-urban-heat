@@ -23,6 +23,7 @@ explanatory power was limited.
 The difference between the two versions is itself a finding: patterns observed in a small sample
 drawn from anomalous locations did not generalise once the sample was expanded and validation
 became spatially aware. The Version 1 findings below should be read as exploratory.
+The Version 1 street-view scenario analysis (the five neighbourhood mechanism narratives and their indicator profiles) is withdrawn: its 75 sampled grids came from random-CV residuals and, within each zone, from the minority anomaly direction. The [dashboard](https://yumeng-zh.github.io/philly-urban-heat/demo/) now reports Version 2 results (3 km spatial-block CV, R² = 0.871; 949 hotter- and 448 cooler-than-predicted cells).
 Code for Version 2 will be added to `code/v2/` as it is cleaned for release.
 
 ---
