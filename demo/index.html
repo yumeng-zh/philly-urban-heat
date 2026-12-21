@@ -78,7 +78,9 @@
   .intro-note { font-size: 11px; color: var(--muted); }
   .intro a { color: #60a5fa; text-decoration: none; }
   .nav-sep { align-self: center; margin-left: 18px; padding-left: 14px; border-left: 1px solid var(--border); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-  .tab-sub { font-size: 12px; padding: 8px 10px; }
+  .tab-sub { font-size: 12px; padding: 8px 8px; }
+  nav .tab { padding-left: 11px; padding-right: 11px; }
+  .nav-sep { margin-left: 8px !important; }
   details.lit > summary { cursor: pointer; color: var(--muted); font-size: 12px; margin-bottom: 10px; }
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
@@ -1462,15 +1464,15 @@ function initMap() {
   mapInitialized = true;
 
   leafletMap = L.map('leaflet-map', { center:[39.999,-75.128], zoom:12 });
-  const tileLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{
-    attribution:'© OpenStreetMap © CARTO', subdomains:'abcd', maxZoom:19
+  const tileLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',{
+    attribution:'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors', maxZoom:16
   });
   tileLayer.addTo(leafletMap);
   setTimeout(() => { if(leafletMap) leafletMap.invalidateSize(); }, 200);
   // Fallback: if dark tiles fail to load, try alternate dark source
   tileLayer.on('tileerror', function() {
-    L.tileLayer('https://tiles.stadiamaps.com/tiles/alidade_smooth_dark/{z}/{x}/{y}{r}.png',{
-      attribution:'© Stadia Maps © OpenStreetMap', maxZoom:19
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',{
+      attribution:'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors', maxZoom:16
     }).addTo(leafletMap);
   });
 
@@ -1803,7 +1805,7 @@ function buildCVMap(){
   if(cvMapDone) return; cvMapDone=true;
   const el=document.getElementById('cv-map'); if(!el||typeof L==='undefined') return;
   const map=L.map(el).setView([40.0,-75.13],11);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{attribution:'\u00a9 OpenStreetMap \u00a9 CARTO',maxZoom:19}).addTo(map);
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',{attribution:'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors',maxZoom:16}).addTo(map);
   setTimeout(()=>map.invalidateSize(),100);
   [0,2,1].forEach(cl=>SVD.pts.filter(r=>r[3]===cl).forEach(r=>{
     L.circleMarker([r[1],r[2]],{radius:cl===0?4:6,fillColor:CLS_COL[cl],color:'#fff',weight:cl===0?0.3:1,opacity:0.9,fillOpacity:cl===0?0.55:0.9}).addTo(map)
